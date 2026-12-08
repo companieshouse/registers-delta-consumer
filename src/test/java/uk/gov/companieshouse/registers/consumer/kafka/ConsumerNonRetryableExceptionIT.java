@@ -50,7 +50,7 @@ class ConsumerNonRetryableExceptionIT extends AbstractKafkaIT {
     }
 
     @BeforeEach
-    public void drainKafkaTopics() {
+    void drainKafkaTopics() {
         testConsumer.poll(Duration.ofMillis(1000));
     }
 
