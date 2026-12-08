@@ -272,12 +272,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <configuration>
-                    <append>true</append>
-                    <destFile>${sonar.jacoco.reports}/jacoco.exec</destFile>
-                    <dataFile>${sonar.jacoco.reports}/jacoco.exec</dataFile>
-                    <outputDirectory>${sonar.jacoco.reports}/jacoco</outputDirectory>
-                </configuration>
+                <version>${jacoco-maven-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>pre-unit-test</id>
@@ -318,9 +313,9 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
                 <configuration>
-                    <argLine>-Dfile.encoding=UTF-8</argLine>
-                    <argLine>${surefireArgLine}</argLine>
+                    <argLine>${surefireArgLine} -Dfile.encoding=UTF-8</argLine>
                     <skipTests>${skip.unit.tests}</skipTests>
                 </configuration>
             </plugin>
@@ -338,19 +333,9 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <properties>
-                        <property>
-                            <name>listener</name>
-                            <value>org.sonar.java.jacoco.JUnitListener</value>
-                        </property>
-                    </properties>
-                    <argLine>-Dfile.encoding=UTF-8</argLine>
-                    <argLine>${failsafeArgLine}</argLine>
+                    <argLine>${failsafeArgLine} -Dfile.encoding=UTF-8</argLine>
                     <classesDirectory>${project.build.outputDirectory}</classesDirectory>
                     <skipITs>${skip.integration.tests}</skipITs>
-                    <excludes>
-                        <exclude>**/ConsumerPositiveComprehensiveIT.java</exclude>
-                    </excludes>
                 </configuration>
             </plugin>
         </plugins>
