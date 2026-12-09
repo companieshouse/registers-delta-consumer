@@ -46,7 +46,7 @@ class LoggingKafkaListenerAspectTest {
     @ExtendWith(OutputCaptureExtension.class)
     void shouldManageStructuredLogging(CapturedOutput capture) throws Throwable {
         // given
-        Object[] args = new Object[]{message, null, TOPIC, 0, 0L};
+        Object[] args = {message, null, TOPIC, 0, 0L};
         Object expected = "result";
         when(joinPoint.getArgs()).thenReturn(args);
         when(message.getPayload()).thenReturn(delta);
@@ -66,7 +66,7 @@ class LoggingKafkaListenerAspectTest {
     @ExtendWith(OutputCaptureExtension.class)
     void shouldManageStructuredLoggingDeleteDelta(CapturedOutput capture) throws Throwable {
         // given
-        Object[] args = new Object[]{message, null, TOPIC, 0, 0L};
+        Object[] args = {message, null, TOPIC, 0, 0L};
         Object expected = "result";
         when(joinPoint.getArgs()).thenReturn(args);
         when(message.getPayload()).thenReturn(delta);
@@ -87,7 +87,7 @@ class LoggingKafkaListenerAspectTest {
     @ExtendWith(OutputCaptureExtension.class)
     void shouldLogInfoWhenRetryableException(CapturedOutput capture) throws Throwable {
         // given
-        Object[] args = new Object[]{message, null, TOPIC, 0, 0L};
+        Object[] args = {message, null, TOPIC, 0, 0L};
         when(joinPoint.getArgs()).thenReturn(args);
         when(message.getPayload()).thenReturn(delta);
         when(delta.getContextId()).thenReturn(CONTEXT_ID);
@@ -106,7 +106,7 @@ class LoggingKafkaListenerAspectTest {
     @ExtendWith(OutputCaptureExtension.class)
     void shouldLogInfoWhenRetryableExceptionMaxAttempts(CapturedOutput capture) throws Throwable {
         // given
-        Object[] args = new Object[]{message, 5, TOPIC, 0, 0L};
+        Object[] args = {message, 5, TOPIC, 0, 0L};
         when(joinPoint.getArgs()).thenReturn(args);
         when(message.getPayload()).thenReturn(delta);
         when(delta.getContextId()).thenReturn(CONTEXT_ID);
@@ -130,7 +130,7 @@ class LoggingKafkaListenerAspectTest {
     @ExtendWith(OutputCaptureExtension.class)
     void shouldLogInfoWhenInvalidPayload(CapturedOutput capture) {
         // given
-        Object[] args = new Object[]{invalidMessage, null, TOPIC, 0, 0L};
+        Object[] args = {invalidMessage, null, TOPIC, 0, 0L};
         when(joinPoint.getArgs()).thenReturn(args);
         when(invalidMessage.getPayload()).thenReturn("message payload");
 
